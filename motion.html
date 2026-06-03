@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motion · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .chip{width:84px;height:84px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1a1020;text-align:center}
+  /* hover reactions */
+  .hv{cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1)}
+  .hv-lift:hover{transform:translateY(-10px)}
+  .hv-grow:hover{transform:scale(1.16)}
+  .hv-spin:hover{transform:rotate(12deg) scale(1.06)}
+  .c-gold{background:var(--gold)}.c-teal{background:var(--teal)}.c-rose{background:var(--rose);color:#fff}.c-violet{background:var(--violet);color:#fff}
+  /* loops */
+  .float{animation:mfloat 4s ease-in-out infinite}
+  @keyframes mfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .pulse{animation:mpulse 2s ease-in-out infinite}
+  @keyframes mpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(75,194,175,.5)}50%{transform:scale(1.1);box-shadow:0 0 0 16px rgba(75,194,175,0)}}
+  .spin{animation:mspin 3.2s linear infinite}
+  @keyframes mspin{to{transform:rotate(360deg)}}
+  .bounce{animation:mbounce 1.4s cubic-bezier(.5,.05,.5,.95) infinite}
+  @keyframes mbounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}60%{transform:translateY(-8px)}}
+  .driftbox{width:200px;height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#1a1020;font-weight:600;background:linear-gradient(90deg,var(--gold),var(--rose),var(--violet),var(--gold));background-size:300% 100%;animation:mgrad 5s linear infinite}
+  @keyframes mgrad{to{background-position:300% 0}}
+  /* stagger entrance */
+  .stagger span{display:inline-block;font-family:'Fraunces';font-size:30px;font-weight:900;opacity:0;animation:rise .6s ease forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .restartbtn{font-family:inherit;font-size:13px;font-weight:600;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 05</div>
+    <h1 class="grad">Motion</h1>
+    <p class="lede">Motion does two jobs: it <b>reacts</b> to people (a button that responds when you hover) and it <b>lives</b> on its own (a gentle float that makes a page feel alive). The whole skill is knowing the two tools, and using them sparingly.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · transition</span><span class="tag css">CSS · @keyframes</span></div>
+  </header>
+
+  <!-- VARIATIONS: hover -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Reactions (hover &amp; tap)</h2></div>
+    <p class="sec-sub">These do nothing until you interact, then animate smoothly. That smoothness is one line: <b>transition</b>. Hover them.</p>
+    <div class="card">
+      <div class="grid4">
+        <div><div class="stage"><div class="chip hv hv-lift c-gold">lift</div></div><div class="label">rises on hover</div></div>
+        <div><div class="stage"><div class="chip hv hv-grow c-teal">grow</div></div><div class="label">scales up</div></div>
+        <div><div class="stage"><div class="chip hv hv-spin c-rose">tilt</div></div><div class="label">rotates a touch</div></div>
+        <div><div class="stage"><div class="chip hv c-violet" style="transition:all .35s" onmouseover="this.style.borderRadius='50%'" onmouseout="this.style.borderRadius='18px'">morph</div></div><div class="label">reshapes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIATIONS: loops -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Loops (always-on life)</h2></div>
+    <p class="sec-sub">These run by themselves, forever. Defined once with <b>@keyframes</b>, reused anywhere.</p>
+    <div class="card">
+      <div class="grid4">
+        <div><div class="stage"><div class="chip float c-gold">float</div></div><div class="label">drifts up &amp; down</div></div>
+        <div><div class="stage"><div class="chip pulse c-teal">pulse</div></div><div class="label">heartbeat / attention</div></div>
+        <div><div class="stage"><div class="chip spin c-rose">spin</div></div><div class="label">loading / accents</div></div>
+        <div><div class="stage"><div class="chip bounce c-violet">bounce</div></div><div class="label">playful nudge</div></div>
+      </div>
+      <div class="stage"><div class="driftbox">flowing gradient</div></div>
+      <p class="caption"><b>Same idea, bigger canvas:</b> the bar above is just a gradient whose position animates, the trick behind nearly every "premium" moving background.</p>
+    </div>
+  </section>
+
+  <!-- stagger -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A3</span><h2>Staggered entrance</h2></div>
+    <p class="sec-sub">The same animation, started a beat apart on each item, so things cascade in instead of popping at once.</p>
+    <div class="card">
+      <div class="stage" id="stageStagger"><div class="stagger" id="staggerText"></div></div>
+      <button class="restartbtn" onclick="playStagger()">↻ Replay</button>
+      <p class="caption">Each letter uses the same rise animation with a slightly larger <code>animation-delay</code>. Works on list items, cards, anything.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO INVOKE -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+
+    <h3 style="font-size:18px;margin:18px 0 6px">1 · A reaction (transition)</h3>
+    <p class="sec-sub" style="margin-bottom:10px">Use this when something should animate <i>in response to</i> the user. You set the "to" state on <code>:hover</code>, and <code>transition</code> makes the change glide instead of snap.</p>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.button {
+  transition: all .35s ease;   /* glide any change over .35s */
+}
+.button:hover {
+  transform: translateY(-10px);/* the "to" state */
+}</code></pre>
+    </div>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">2 · A loop (keyframes)</h3>
+    <p class="sec-sub" style="margin-bottom:10px">Use this for always-on motion. <code>@keyframes</code> describes the steps; <code>animation</code> plays them.</p>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+.thing {
+  animation: float 4s ease-in-out infinite;
+}</code></pre>
+    </div>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">3 · A stagger (delays)</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.item             { animation: rise .6s ease forwards; }
+.item:nth-child(2){ animation-delay: .1s; }
+.item:nth-child(3){ animation-delay: .2s; }
+.item:nth-child(4){ animation-delay: .3s; }</code></pre>
+    </div>
+
+    <div class="callout use"><b>When you outgrow CSS</b>For complex, sequenced storytelling (this happens, then that, then scroll does this), a library called <b>GSAP</b> is the industry standard and worth a look. For a designer's hand-crafted animation, that's <b>Lottie</b> (its own page is coming). CSS handles ~90% of what you'll want first.</div>
+  </section>
+
+  <!-- WATCH OUT -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Restraint is the whole game</b>One thing moving draws the eye. Ten things moving is a carnival. Animate the element you want noticed, and let the rest sit still.</div>
+    <div class="callout watch"><b>Animate the smooth properties</b>Stick to <code>transform</code> and <code>opacity</code>. Animating <code>width</code>, <code>height</code>, or <code>top</code> can stutter because the browser has to re-do the layout each frame.</div>
+    <div class="callout tip"><b>Respect motion sensitivity</b>Some people get motion sick. Wrapping big animations in <code>@media (prefers-reduced-motion: reduce)</code> lets you dial them down for those users. A thoughtful, pro touch.</div>
+  </section>
+
+  <div class="pager">
+    <a href="gradients-text.html"><div class="dir">← Previous</div><div class="ttl">Gradients &amp; Type</div></a>
+    <a class="next" href="three-d.html"><div class="dir">Next →</div><div class="ttl">3D &amp; Tilt</div></a>
+  </div>
+</div>
+
+<footer>The Visual Guide · Technique 05 of 10</footer>
+<script src="guide.js"></script>
+<script>
+function playStagger(){
+  var host=document.getElementById('staggerText');
+  var word='Cascade';
+  host.innerHTML='';
+  word.split('').forEach(function(ch,i){
+    var s=document.createElement('span');
+    s.textContent=ch;
+    s.style.animationDelay=(i*0.09)+'s';
+    host.appendChild(s);
+  });
+}
+playStagger();
+</script>
+</body>
+</html>

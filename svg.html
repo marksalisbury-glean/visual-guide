@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SVG: Drawing with Math · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .draw path,.draw circle{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 3s ease forwards}
+  .draw path:nth-child(2){animation-delay:.5s}.draw circle{animation-delay:1s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .ring{transform:rotate(-90deg)}
+  .ring .track{stroke:rgba(255,255,255,.12)}
+  .ring .fill{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:339;stroke-dashoffset:339;animation:fill 2.4s ease forwards}
+  @keyframes fill{to{stroke-dashoffset:95}} /* ~72% */
+  .restartbtn{font-family:inherit;font-size:13px;font-weight:600;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 07</div>
+    <h1 class="grad">SVG: Drawing with Math</h1>
+    <p class="lede">A photo is a grid of colored dots. An <b>SVG</b> is a set of instructions ("line from here to there, circle of this size"). Because it's math, not pixels, it stays perfectly crisp at any size and can animate its own lines.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag svg">SVG · shapes &amp; paths</span><span class="tag css">CSS · animates it</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Variations</h2></div>
+    <div class="card">
+      <div class="grid3">
+        <div><div class="stage"><svg width="90" height="90" viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8b94a"/><stop offset="1" stop-color="#d2588a"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="none" stroke="url(#g1)" stroke-width="5"/><path d="M30 52l13 13 27-30" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="label">crisp icon (gradient fill)</div></div>
+        <div><div class="stage"><svg class="draw" width="120" height="90" viewBox="0 0 120 90" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"><path d="M10 80 Q35 10 60 50 T110 20"/><path d="M10 86 L110 86"/><circle cx="60" cy="50" r="6" stroke="var(--gold-soft)"/></svg></div><div class="label">self-drawing line</div></div>
+        <div><div class="stage"><svg class="ring" width="100" height="100" viewBox="0 0 120 120"><defs><linearGradient id="rg"><stop offset="0" stop-color="#4bc2af"/><stop offset="1" stop-color="#9b6dff"/></linearGradient></defs><circle class="track" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="fill" cx="60" cy="60" r="54" fill="none" stroke-width="10"/></svg></div><div class="label">progress ring (~72%)</div></div>
+      </div>
+      <button class="restartbtn" onclick="location.reload()">↻ Replay animations</button>
+      <p class="caption"><b>Same building blocks</b> (lines, curves, circles, gradients) make icons, illustrations, diagrams, and data viz. Reload to watch the line draw and the ring fill again.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Icons &amp; logos.</b> Sharp at any size, recolorable in code, tiny file size.</li>
+      <li><b>Progress rings &amp; charts.</b> Donut progress, simple bar/line charts, gauges.</li>
+      <li><b>Diagrams.</b> Flows and "how it fits together" visuals (Karan's platform explainer is SVG-style).</li>
+      <li><b>"Aha" animations.</b> Lines that draw themselves to reveal a concept in a lesson.</li>
+      <li><b>Decorative line-art.</b> Ornaments and flourishes that scale forever.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <p class="sec-sub">SVG lives right inside your HTML. A <code>viewBox</code> sets its coordinate grid, then you place shapes on that grid.</p>
+    <h3 style="font-size:18px;margin:14px 0 6px">1 · A crisp icon</h3>
+    <div class="code"><div class="code-head"><span class="lang">HTML (SVG)</span><button class="copy">Copy</button></div>
+<pre><code>&lt;svg width="90" height="90" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="42" fill="none" stroke="#e8b94a" stroke-width="5"/&gt;
+  &lt;path d="M30 52 l13 13 27 -30" fill="none" stroke="#e8b94a"
+        stroke-width="7" stroke-linecap="round"/&gt;
+&lt;/svg&gt;</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">2 · Make a line draw itself</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>path {
+  stroke-dasharray: 1000;     /* pretend the line is 1000 long */
+  stroke-dashoffset: 1000;    /* push the whole dash out of view */
+  animation: draw 3s ease forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }  /* slide it back in */</code></pre>
+    </div>
+    <div class="callout tip"><b>You don't draw these by hand</b>Designers export SVG from Figma/Illustrator, and sites like SVG icon libraries give you ready-made ones. You mostly paste and recolor.</div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Inline vs. linked</b>To animate or recolor an SVG with CSS, paste it <i>inline</i> in the HTML. An SVG loaded as <code>&lt;img&gt;</code> stays sealed (it shows, but you can't style its insides).</div>
+    <div class="callout tip"><b>Use currentColor</b>Set <code>stroke="currentColor"</code> and the icon automatically matches the surrounding text color. Handy for theming.</div>
+    <div class="callout tip"><b>Accessibility</b>Add a <code>&lt;title&gt;</code> inside meaningful SVGs so screen readers can announce them. All SVG works in a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="three-d.html"><div class="dir">← Previous</div><div class="ttl">3D &amp; Tilt</div></a>
+    <a class="next" href="canvas.html"><div class="dir">Next →</div><div class="ttl">Canvas</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 07 of 10</footer>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D &amp; Tilt · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .stage3d{perspective:1000px}
+  .tilt{width:240px;height:150px;border-radius:16px;background:linear-gradient(135deg,var(--violet),var(--rose));display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:18px;color:#fff;transition:transform .15s ease-out;transform-style:preserve-3d;box-shadow:0 22px 44px rgba(0,0,0,.45);cursor:pointer}
+  .tilt span{transform:translateZ(45px)}
+  /* flip card */
+  .flip{width:200px;height:140px;perspective:1000px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+  .flip.on .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:600}
+  .front{background:linear-gradient(135deg,var(--gold),var(--rose));color:#1a1020}
+  .back{background:linear-gradient(135deg,var(--teal),var(--violet));color:#fff;transform:rotateY(180deg)}
+  /* rotating cube */
+  .cube-stage{perspective:800px;width:120px;height:120px}
+  .cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:cspin 12s linear infinite}
+  @keyframes cspin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+  .face6{position:absolute;width:120px;height:120px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:22px;color:#fff;border:1px solid rgba(255,255,255,.25);opacity:.92}
+  .f-front{background:var(--violet);transform:translateZ(60px)}
+  .f-back{background:var(--rose);transform:rotateY(180deg) translateZ(60px)}
+  .f-right{background:var(--teal);transform:rotateY(90deg) translateZ(60px)}
+  .f-left{background:var(--gold);color:#1a1020;transform:rotateY(-90deg) translateZ(60px)}
+  .f-top{background:var(--sky);transform:rotateX(90deg) translateZ(60px)}
+  .f-bot{background:var(--gold-soft);color:#1a1020;transform:rotateX(-90deg) translateZ(60px)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 06</div>
+    <h1 class="grad">3D &amp; Tilt</h1>
+    <p class="lede">The screen is flat, but the browser can fake real depth: cards that lean toward your cursor, panels that flip over, even a spinning cube. CSS does the 3D math; a little JS reads your mouse.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · 3D transform</span><span class="tag js">JS · mouse</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Tilt toward the cursor</h2></div>
+    <p class="sec-sub">Move your mouse across the card. The text floats above the surface and the whole thing leans your way.</p>
+    <div class="card"><div class="stage stage3d"><div class="tilt" id="tilt"><span>move over me</span></div></div>
+      <p class="caption"><b>This is the "hold a real object" feeling.</b> Great for a hero product card or a single showpiece.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Flip cards</h2></div>
+    <p class="sec-sub">Click to flip. A front and a back, rotated into one object. (Yes: this is a flashcard, which is gold for training.)</p>
+    <div class="card"><div class="stage">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-inner">
+        <div class="face front">What is the Knowledge Graph?<br><small style="font-weight:400">(click)</small></div>
+        <div class="face back">How Glean maps content, people &amp; activity together.</div>
+      </div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-inner">
+        <div class="face front">Question side<br><small style="font-weight:400">(click)</small></div>
+        <div class="face back">Answer side</div>
+      </div></div>
+    </div>
+    <p class="caption"><b>Flashcards, FAQs, before/after, term/definition</b> — anything with two sides.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A3</span><h2>A real spinning object</h2></div>
+    <div class="card"><div class="stage"><div class="cube-stage"><div class="cube">
+      <div class="face6 f-front">1</div><div class="face6 f-back">2</div><div class="face6 f-right">3</div>
+      <div class="face6 f-left">4</div><div class="face6 f-top">5</div><div class="face6 f-bot">6</div>
+    </div></div></div>
+      <p class="caption"><b>Six panels</b> each pushed out and rotated into place make a cube. This is the edge of what CSS does comfortably. Past this, you reach for a 3D library (below).</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Flashcards &amp; quizzes.</b> Flip for the answer. Perfect for learning modules.</li>
+      <li><b>Hero / product cards.</b> Tilt-to-cursor makes a feature feel tangible.</li>
+      <li><b>FAQ &amp; term cards.</b> Question on front, answer on back.</li>
+      <li><b>Showpieces.</b> One rotating object as a "wow" moment, used once.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <p class="sec-sub">Two ingredients unlock 3D: <code>perspective</code> on the <i>parent</i> (how much depth), and 3D <code>transform</code>s on the child.</p>
+    <h3 style="font-size:18px;margin:14px 0 6px">1 · A flip card</h3>
+    <div class="code"><div class="code-head"><span class="lang">HTML + CSS</span><button class="copy">Copy</button></div>
+<pre><code>&lt;div class="flip" onclick="this.classList.toggle('on')"&gt;
+  &lt;div class="inner"&gt;
+    &lt;div class="face front"&gt;Question&lt;/div&gt;
+    &lt;div class="face back"&gt;Answer&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+.flip { perspective: 1000px; }
+.inner { transform-style: preserve-3d; transition: transform .7s; }
+.flip.on .inner { transform: rotateY(180deg); }
+.face { backface-visibility: hidden; }   /* hide the mirror-image back */
+.back { transform: rotateY(180deg); }</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">2 · Tilt toward the mouse (the JS part)</h3>
+    <div class="code"><div class="code-head"><span class="lang">JavaScript</span><button class="copy">Copy</button></div>
+<pre><code>stage.addEventListener('mousemove', (e) =&gt; {
+  const r = card.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width  - 0.5;
+  const y = (e.clientY - r.top)  / r.height - 0.5;
+  card.style.transform = `rotateY(${x*22}deg) rotateX(${-y*22}deg)`;
+});
+stage.addEventListener('mouseleave', () =&gt; card.style.transform = '');</code></pre>
+    </div>
+    <div class="callout use"><b>The next tier: Three.js</b>For genuinely 3D scenes (a model you can orbit, lighting, textures), the library is <b>Three.js</b>. It's powerful and has a learning curve. CSS 3D covers cards, flips, and tilts; Three.js covers actual 3D worlds. (More on libraries on the Lottie page.)</div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>perspective goes on the parent</b>The depth value lives on the container, not the thing rotating. Forgetting this is the #1 reason 3D looks flat.</div>
+    <div class="callout watch"><b>Hide the back face</b>For flips, add <code>backface-visibility: hidden</code> or you'll see a mirror-image bleed-through.</div>
+    <div class="callout tip"><b>Accessibility &amp; restraint</b>Make flip cards keyboard-clickable too, and don't tilt everything. All of this CSS 3D works inside a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="motion.html"><div class="dir">← Previous</div><div class="ttl">Motion</div></a>
+    <a class="next" href="svg.html"><div class="dir">Next →</div><div class="ttl">SVG</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 06 of 10</footer>
+<script src="guide.js"></script>
+<script>
+(function(){
+  var c=document.getElementById('tilt'); if(!c) return;
+  var s=c.parentElement;
+  s.addEventListener('mousemove',function(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+    c.style.transform='rotateY('+(x*22)+'deg) rotateX('+(-y*22)+'deg) scale(1.05)';
+  });
+  s.addEventListener('mouseleave',function(){c.style.transform='';});
+})();
+</script>
+</body>
+</html>

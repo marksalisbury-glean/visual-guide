@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interaction &amp; Reveal · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .ripple{position:relative;overflow:hidden;border:none;cursor:pointer;padding:15px 30px;border-radius:999px;font-weight:600;font-size:15px;color:#1a1020;background:linear-gradient(135deg,var(--gold),var(--gold-soft));font-family:inherit}
+  .ripple .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .toggle{width:64px;height:34px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);position:relative;cursor:pointer;transition:background .3s}
+  .toggle.on{background:linear-gradient(135deg,var(--teal),var(--violet))}
+  .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .3s cubic-bezier(.4,1.6,.6,1)}
+  .toggle.on .knob{left:33px}
+  .acc{max-width:520px;width:100%}
+  .acc-item{border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:10px;overflow:hidden;background:var(--panel)}
+  .acc-head{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+  .acc-head .ic{transition:transform .3s;color:var(--gold)}
+  .acc-item.open .ic{transform:rotate(45deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:14px;color:var(--muted)}
+  .acc-item.open .acc-body{max-height:200px}
+  .acc-body div{padding:0 18px 16px}
+  .counter{font-family:'Fraunces';font-size:54px;font-weight:900;background:linear-gradient(120deg,var(--gold-soft),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .restartbtn{font-family:inherit;font-size:13px;font-weight:600;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 09</div>
+    <h1 class="grad">Interaction &amp; Reveal</h1>
+    <p class="lede">The small responses that make something feel built rather than printed: content that arrives as you scroll, buttons that answer your touch, sections that expand. This is where JavaScript and CSS team up.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag js">JS · events &amp; observers</span><span class="tag css">CSS · transitions</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Micro-interactions</h2></div>
+    <p class="sec-sub">Tiny feedback moments. Press the button, flip the switch.</p>
+    <div class="card"><div class="stage" style="gap:30px">
+      <button class="ripple" id="rip">press me</button>
+      <div class="toggle" id="tog"><div class="knob"></div></div>
+    </div></div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Accordion (expand/collapse)</h2></div>
+    <p class="sec-sub">Hide detail until it's wanted. The backbone of FAQs and tidy lessons.</p>
+    <div class="card"><div class="stage" style="min-height:auto">
+      <div class="acc">
+        <div class="acc-item"><div class="acc-head">What is Glean Search? <span class="ic">+</span></div><div class="acc-body"><div>It finds and ranks answers across every connected system you have access to.</div></div></div>
+        <div class="acc-item"><div class="acc-head">What is Glean Assistant? <span class="ic">+</span></div><div class="acc-body"><div>It reasons over those sources to give you a written, cited answer.</div></div></div>
+        <div class="acc-item"><div class="acc-head">How are permissions handled? <span class="ic">+</span></div><div class="acc-body"><div>You only ever see content you already have access to. Nothing leaks.</div></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A3</span><h2>Count-up on view</h2></div>
+    <p class="sec-sub">Numbers that animate up when they scroll into sight. Great for stats and results.</p>
+    <div class="card"><div class="stage"><div class="counter" id="count" data-to="1284">0</div></div>
+      <button class="restartbtn" onclick="runCount()">↻ Replay</button>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Pacing long pages.</b> Scroll-reveal makes content feel guided, not dumped.</li>
+      <li><b>Lessons &amp; FAQs.</b> Accordions and tabs keep modules tidy (LMS gold).</li>
+      <li><b>Forms &amp; buttons.</b> Ripples and toggles confirm "yes, I registered that."</li>
+      <li><b>Dashboards.</b> Count-ups make results land with a little drama.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <h3 style="font-size:18px;margin:14px 0 6px">1 · Reveal on scroll (IntersectionObserver)</h3>
+    <p class="sec-sub" style="margin-bottom:10px">This is the modern, efficient way to do "animate when it enters the screen." It's what every section on these pages uses.</p>
+    <div class="code"><div class="code-head"><span class="lang">JavaScript + CSS</span><button class="copy">Copy</button></div>
+<pre><code>/* CSS: start hidden, slide in when given the .in class */
+.reveal      { opacity: 0; transform: translateY(28px); transition: .7s; }
+.reveal.in   { opacity: 1; transform: none; }
+
+/* JS: add .in the moment the element scrolls into view */
+const io = new IntersectionObserver(entries =&gt; {
+  entries.forEach(en =&gt; { if (en.isIntersecting) en.target.classList.add('in'); });
+});
+document.querySelectorAll('.reveal').forEach(el =&gt; io.observe(el));</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">2 · A ripple on click</h3>
+    <div class="code"><div class="code-head"><span class="lang">JavaScript</span><button class="copy">Copy</button></div>
+<pre><code>button.addEventListener('click', (e) =&gt; {
+  const span = document.createElement('span');
+  span.className = 'rip';                          // a CSS-animated circle
+  const r = button.getBoundingClientRect();
+  span.style.left = (e.clientX - r.left) + 'px';   // where you clicked
+  span.style.top  = (e.clientY - r.top)  + 'px';
+  button.appendChild(span);
+  setTimeout(() =&gt; span.remove(), 600);
+});</code></pre>
+    </div>
+    <div class="callout use"><b>Drop-in shortcut</b>If you just want scroll reveals everywhere with no JS to write, a tiny library called <b>AOS (Animate On Scroll)</b> does it with one attribute per element. See the Libraries page.</div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Don't trap content behind JS</b>If a reveal starts invisible and the script fails, the content is gone. Best practice: content is visible by default, and JS <i>adds</i> the hide-then-reveal (these pages do exactly that).</div>
+    <div class="callout watch"><b>Keyboard &amp; screen readers</b>Accordions and toggles should work with the keyboard and announce their state. Real interactivity includes everyone.</div>
+    <div class="callout tip"><b>Reduced motion</b>Honor <code>prefers-reduced-motion</code> for big reveals. All of this works in a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="canvas.html"><div class="dir">← Previous</div><div class="ttl">Canvas</div></a>
+    <a class="next" href="lottie.html"><div class="dir">Next →</div><div class="ttl">Lottie &amp; Libraries</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 09 of 10</footer>
+<script src="guide.js"></script>
+<script>
+document.getElementById('rip').addEventListener('click',function(e){
+  var b=this,r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';
+  var d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(function(){s.remove();},600);
+});
+document.getElementById('tog').addEventListener('click',function(){this.classList.toggle('on');});
+document.querySelectorAll('.acc-item').forEach(function(it){it.querySelector('.acc-head').addEventListener('click',function(){it.classList.toggle('open');it.querySelector('.ic').textContent=it.classList.contains('open')?'+':'+';});});
+function runCount(){
+  var el=document.getElementById('count'),to=+el.dataset.to,start=null;
+  function step(t){if(!start)start=t;var p=Math.min((t-start)/1400,1);el.textContent=Math.floor(p*to).toLocaleString();if(p<1)requestAnimationFrame(step);}
+  el.textContent='0';requestAnimationFrame(step);
+}
+new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){runCount();}});},{threshold:.6}).observe(document.getElementById('count'));
+</script>
+</body>
+</html>

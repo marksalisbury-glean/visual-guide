@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glass &amp; Depth · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .scene{position:relative;width:100%;min-height:170px;border-radius:var(--r-sm);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .s-warm{background:linear-gradient(120deg,var(--rose),var(--gold),var(--violet))}
+  .s-cool{background:linear-gradient(120deg,var(--sky),var(--teal),var(--violet))}
+  .s-photo{background:conic-gradient(from 45deg,var(--gold),var(--rose),var(--violet),var(--teal),var(--gold))}
+  .glass{padding:22px 28px;border-radius:14px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.3);text-align:center}
+  .glass-light{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(12px)}
+  .glass-dark{background:rgba(20,12,30,0.32);border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(14px)}
+  .glass-tint{background:rgba(155,109,255,0.22);border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(10px) saturate(140%)}
+  .glass-heavy{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(26px)}
+  /* neumorphism */
+  .neu{width:120px;height:120px;border-radius:26px;background:#1b1329;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center}
+  .neu-raised{box-shadow:14px 14px 28px rgba(0,0,0,.55), -10px -10px 26px rgba(255,255,255,.045)}
+  .neu-inset{box-shadow:inset 12px 12px 24px rgba(0,0,0,.55), inset -8px -8px 20px rgba(255,255,255,.05)}
+  /* glow + lift */
+  .glow{width:120px;height:120px;border-radius:22px;background:linear-gradient(145deg,#241934,#170e25);box-shadow:0 0 0 1px rgba(255,255,255,.05) inset, 0 18px 40px rgba(0,0,0,.5);transition:all .4s;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+  .glow:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(155,109,255,.45), 0 0 0 1px rgba(155,109,255,.4) inset}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 03</div>
+    <h1 class="grad">Glass &amp; Depth</h1>
+    <p class="lede">Flat pixels can feel like real materials: frosted glass you can see through, surfaces that sit raised or pressed-in, and objects with genuine weight and glow. It's all shadows and blur, no images required.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · backdrop-filter</span><span class="tag css">CSS · box-shadow</span></div>
+  </header>
+
+  <!-- VARIATIONS -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Variations</h2></div>
+    <p class="sec-sub">Frosted glass blurs whatever sits behind it, so it always needs something colorful underneath to show off. Same panel, different tints and blur strengths.</p>
+    <div class="card">
+      <div class="grid2">
+        <div><div class="scene s-warm"><div class="glass glass-light">Light glass</div></div><div class="label">subtle, bright</div></div>
+        <div><div class="scene s-cool"><div class="glass glass-dark">Dark glass</div></div><div class="label">dims the background</div></div>
+        <div><div class="scene s-photo"><div class="glass glass-tint">Tinted glass</div></div><div class="label">carries a color</div></div>
+        <div><div class="scene s-warm"><div class="glass glass-heavy">Heavy blur</div></div><div class="label">strong frost</div></div>
+      </div>
+      <p class="caption"><b>The recipe is always the same three parts:</b> a see-through background color, a faint light border, and <b>backdrop-filter: blur()</b>. Change the numbers, change the mood.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Depth without glass</h2></div>
+    <p class="sec-sub">Shadows alone can make something look raised off the page, pressed into it, or lit up. Hover the last one.</p>
+    <div class="card">
+      <div class="grid3">
+        <div><div class="stage"><div class="neu neu-raised">raised</div></div><div class="label">soft "raised" (neumorphism)</div></div>
+        <div><div class="stage"><div class="neu neu-inset">pressed in</div></div><div class="label">inset / carved</div></div>
+        <div><div class="stage"><div class="glow">hover me</div></div><div class="label">lift &amp; glow</div></div>
+      </div>
+      <p class="caption"><b>The trick:</b> one shadow dark and down-right (the cast shadow), one shadow light and up-left (the highlight). Flip them to <code>inset</code> and the surface looks carved instead of raised.</p>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Overlays &amp; modals.</b> A glass panel over a colorful page keeps context visible behind it.</li>
+      <li><b>Nav bars.</b> A frosted sticky header that blurs the content scrolling under it (this guide's nav does exactly that).</li>
+      <li><b>Hero cards.</b> Glass over a gradient or photo for an instantly premium feel.</li>
+      <li><b>Stat tiles &amp; buttons.</b> Raised surfaces for things meant to be pressed.</li>
+      <li><b>The "hero" element.</b> Lift-and-glow on the one card you most want clicked.</li>
+    </ul>
+  </section>
+
+  <!-- HOW TO INVOKE -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+
+    <h3 style="font-size:18px;margin:18px 0 6px">1 · Frosted glass</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.glass {
+  background: rgba(255, 255, 255, 0.14);   /* see-through white */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);             /* the frost */
+  -webkit-backdrop-filter: blur(14px);     /* Safari needs this twin */
+  border-radius: 14px;
+}</code></pre>
+    </div>
+    <p class="caption">Remember: this only looks like anything if there's a colorful or busy background behind it.</p>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">2 · A raised (neumorphic) surface</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.raised {
+  background: #1b1329;
+  border-radius: 26px;
+  box-shadow:
+     14px 14px 28px rgba(0,0,0,0.55),       /* shadow: down-right */
+    -10px -10px 26px rgba(255,255,255,0.05);/* highlight: up-left */
+}
+/* swap both to "inset ..." to make it look pressed in */</code></pre>
+    </div>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">3 · Lift &amp; glow on hover</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.card { transition: all .4s; }
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(155,109,255,0.45);
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- WATCH OUT -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Glass needs a backdrop</b>Over a plain dark or white background, frosted glass looks like nothing. Put it over a gradient, photo, or busy content.</div>
+    <div class="callout watch"><b>Always add the -webkit- twin</b>Safari (and iPhones) need <code>-webkit-backdrop-filter</code> alongside <code>backdrop-filter</code>, or the blur silently does nothing.</div>
+    <div class="callout watch"><b>Readability</b>Text on glass can get low-contrast. A subtle text-shadow or a slightly darker tint keeps it legible.</div>
+    <div class="callout tip"><b>Performance</b>Heavy blur on many elements at once can slow older devices. Use it on a few focal panels, not everywhere. All of this works inside a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="blobs.html"><div class="dir">← Previous</div><div class="ttl">Organic Shapes</div></a>
+    <a class="next" href="gradients-text.html"><div class="dir">Next →</div><div class="ttl">Gradients &amp; Type</div></a>
+  </div>
+</div>
+
+<footer>The Visual Guide · Technique 03 of 10</footer>
+<script src="guide.js"></script>
+</body>
+</html>

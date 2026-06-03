@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gradients &amp; Type · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .sw{width:130px;height:90px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#1a1020;font-weight:600;font-size:12px}
+  .lin{background:linear-gradient(120deg,var(--gold),var(--rose))}
+  .rad{background:radial-gradient(circle at 30% 30%,var(--gold-soft),var(--rose),var(--violet))}
+  .con{background:conic-gradient(from 0deg,var(--gold),var(--rose),var(--violet),var(--teal),var(--gold))}
+  .mesh{background:radial-gradient(40% 60% at 20% 20%,var(--rose),transparent),radial-gradient(50% 50% at 80% 30%,var(--gold),transparent),radial-gradient(50% 60% at 50% 90%,var(--violet),transparent),var(--teal)}
+  .flow{background:linear-gradient(90deg,var(--gold),var(--rose),var(--violet),var(--gold));background-size:300% 100%;animation:gflow 5s linear infinite;color:#fff}
+  @keyframes gflow{to{background-position:300% 0}}
+  .gtext{font-family:'Fraunces';font-weight:900;font-size:46px;text-align:center;background:linear-gradient(120deg,var(--gold-soft),var(--rose),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gtext.anim{background:linear-gradient(90deg,var(--gold),var(--rose),var(--violet),var(--teal),var(--gold));background-size:300% auto;animation:gflow 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gborder{padding:3px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--violet))}
+  .gborder .inner{background:var(--bg2);border-radius:11px;padding:16px 20px;font-size:14px;color:var(--cream)}
+  .gbtn{border:none;cursor:pointer;font-family:inherit;font-weight:600;color:#1a1020;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));box-shadow:0 8px 24px rgba(232,185,74,.35);transition:transform .3s}
+  .gbtn:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 04</div>
+    <h1 class="grad">Gradients &amp; Type</h1>
+    <p class="lede">Flat color is fine. Color that <i>flows</i> is memorable. Pair a gradient with a good font and a headline stops being text and becomes the centerpiece. Both are huge payoff for almost no effort.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · gradients</span><span class="tag css">CSS · background-clip</span><span class="tag html">web fonts</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>The three gradient types</h2></div>
+    <p class="sec-sub">Linear flows in a straight line, radial flows out from a point, conic sweeps around like a clock. Plus a "mesh" made of several blended together.</p>
+    <div class="card">
+      <div class="grid4">
+        <div><div class="stage"><div class="sw lin">linear</div></div><div class="label">straight line</div></div>
+        <div><div class="stage"><div class="sw rad">radial</div></div><div class="label">out from a point</div></div>
+        <div><div class="stage"><div class="sw con">conic</div></div><div class="label">around a center</div></div>
+        <div><div class="stage"><div class="sw mesh">mesh</div></div><div class="label">several blended</div></div>
+      </div>
+      <div class="stage"><div class="sw flow" style="width:220px">animated flow</div></div>
+      <p class="caption"><b>The animated one</b> is just a linear gradient stretched wide, with its position slid sideways forever. That's the "living color" you see on premium sites.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Type as the hero</h2></div>
+    <div class="card">
+      <div class="stage" style="flex-direction:column;gap:18px">
+        <div class="gtext">Ornate &amp; Clear</div>
+        <div class="gtext anim">It can move, too</div>
+      </div>
+      <p class="caption"><b>Gradient text</b> pours the color <i>into</i> the letters instead of behind them. Add a refined web font and you have a headline people remember.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A3</span><h2>Beyond headlines</h2></div>
+    <div class="card">
+      <div class="grid3">
+        <div><div class="stage"><div class="gborder"><div class="inner">gradient border</div></div></div><div class="label">glowing outline</div></div>
+        <div><div class="stage"><button class="gbtn">gradient button</button></div><div class="label">a button worth clicking</div></div>
+        <div><div class="stage"><div class="sw" style="background:linear-gradient(180deg,var(--violet),transparent);width:80px;height:80px;border-radius:50%"></div></div><div class="label">fade to transparent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Hero headlines.</b> One gradient headline sets the tone for a whole page.</li>
+      <li><b>Backgrounds.</b> A soft mesh gradient beats a flat color instantly.</li>
+      <li><b>Primary buttons.</b> Make the one action you want pop.</li>
+      <li><b>Dividers &amp; accents.</b> Thin gradient lines and glowing borders.</li>
+      <li><b>Fades.</b> Gradient-to-transparent to blend images into the page.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <h3 style="font-size:18px;margin:14px 0 6px">1 · The gradients</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>background: linear-gradient(120deg, #e8b94a, #d2588a);
+background: radial-gradient(circle at 30% 30%, #f5d27a, #9b6dff);
+background: conic-gradient(from 0deg, #e8b94a, #d2588a, #9b6dff, #e8b94a);</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">2 · Gradient text</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.headline {
+  background: linear-gradient(120deg, #f5d27a, #d2588a, #9b6dff);
+  -webkit-background-clip: text;   /* clip the color to the letters */
+  background-clip: text;
+  color: transparent;              /* let the gradient show through */
+}</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">3 · Make any gradient flow</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.flow {
+  background: linear-gradient(90deg, #e8b94a, #d2588a, #9b6dff, #e8b94a);
+  background-size: 300% 100%;          /* make it wider than the box */
+  animation: flow 5s linear infinite;
+}
+@keyframes flow { to { background-position: 300% 0; } }</code></pre>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Gradient text needs its twin line</b>Always include both <code>-webkit-background-clip</code> and <code>background-clip</code>, plus <code>color: transparent</code>, or it won't show.</div>
+    <div class="callout watch"><b>Keep it readable</b>Don't run a headline gradient through colors that vanish against your background. Test the lightest and darkest stops.</div>
+    <div class="callout tip"><b>Banding</b>Very subtle gradients can show stripes on some screens. Bigger color differences or a faint texture overlay smooths it out.</div>
+  </section>
+
+  <div class="pager">
+    <a href="glass-depth.html"><div class="dir">← Previous</div><div class="ttl">Glass &amp; Depth</div></a>
+    <a class="next" href="motion.html"><div class="dir">Next →</div><div class="ttl">Motion</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 04 of 10</footer>
+<script src="guide.js"></script>
+</body>
+</html>

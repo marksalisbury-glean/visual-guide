@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lottie &amp; Libraries · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+<style>
+  .libcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+  .libcard .nm{font-family:'Fraunces';font-size:19px;margin-bottom:2px}
+  .libcard .for{font-size:12px;color:var(--gold-soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+  .libcard p{font-size:14px;color:var(--muted)}
+  .lottie-stage{display:flex;align-items:center;justify-content:center;min-height:220px;background:rgba(0,0,0,.18);border-radius:var(--r-sm)}
+  .fallback{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 10</div>
+    <h1 class="grad">Lottie &amp; Libraries</h1>
+    <p class="lede">Everything so far you hand-build. <b>Libraries</b> are pre-made toolkits you bolt on for instant power. The star for visuals is <b>Lottie</b>: a way to play a designer's full animation in the browser, crisp and lightweight.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag lib">Library · Lottie</span><span class="tag js">JS · drop-in</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>What Lottie is</h2></div>
+    <p class="sec-sub">A designer animates something in After Effects (or grabs one from a free library), exports it as a small data file, and a tiny player turns that file back into a smooth, scalable animation on your page. Not a video, not a heavy GIF, a crisp vector animation.</p>
+    <div class="card">
+      <div class="lottie-stage">
+        <dotlottie-player src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie"
+          autoplay loop style="width:240px;height:240px"></dotlottie-player>
+      </div>
+      <p class="caption"><b>Live Lottie above</b> (needs an internet connection to load the player and the animation). It stays sharp at any size and is a fraction of a video's file size.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Empty states &amp; success moments.</b> A celebratory checkmark when someone finishes a module.</li>
+      <li><b>Onboarding.</b> Friendly animated illustrations that explain a step.</li>
+      <li><b>Loading &amp; transitions.</b> Branded spinners instead of a dull bar.</li>
+      <li><b>Icons that react.</b> A play/pause or heart that animates on click.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <p class="sec-sub">Two lines. Add the player script once, then drop in a tag pointing at your animation file. Grab free animations from <b>LottieFiles.com</b>.</p>
+    <div class="code"><div class="code-head"><span class="lang">HTML</span><button class="copy">Copy</button></div>
+<pre><code>&lt;!-- 1. add the player once, in the page head --&gt;
+&lt;script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
+        type="module"&gt;&lt;/script&gt;
+
+&lt;!-- 2. drop in an animation anywhere --&gt;
+&lt;dotlottie-player
+  src="https://lottie.host/your-animation.lottie"
+  autoplay loop
+  style="width: 240px; height: 240px"&gt;
+&lt;/dotlottie-player&gt;</code></pre>
+    </div>
+    <div class="callout tip"><b>Control it</b>Swap <code>autoplay loop</code> for <code>hover</code> to play on mouse-over, or trigger it from your own JS (for example, play the celebration only when a quiz is passed).</div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>The wider library toolbox</h2></div>
+    <p class="sec-sub">When hand-building gets long, these are the go-to drop-ins. Each is added the same way: one script tag (or a "CDN" link), then a few lines to use it.</p>
+    <div class="grid2">
+      <div class="libcard"><div class="for">Cinematic motion</div><div class="nm">GSAP</div><p>The pro standard for sequenced, timeline-based animation. "Do this, then that, then react to scroll." When CSS animation isn't enough.</p></div>
+      <div class="libcard"><div class="for">Real 3D</div><div class="nm">Three.js</div><p>Full 3D scenes: models you can orbit, lighting, textures. Powerful, with a learning curve. The step beyond CSS 3D.</p></div>
+      <div class="libcard"><div class="for">Particle backgrounds</div><div class="nm">tsParticles</div><p>That constellation/snow/network look from the Canvas page, configured with settings instead of writing the loop yourself.</p></div>
+      <div class="libcard"><div class="for">Scroll reveals</div><div class="nm">AOS</div><p>Animate-On-Scroll. Add one attribute to an element and it fades/slides in as you reach it. Zero JS to write.</p></div>
+      <div class="libcard"><div class="for">Charts &amp; data</div><div class="nm">Chart.js</div><p>Clean, animated charts (bar, line, donut) from a small block of config. Great for dashboards and results.</p></div>
+      <div class="libcard"><div class="for">Utility styling</div><div class="nm">Tailwind</div><p>Not animation, but a fast way to style consistently with short class names. Common in modern builds.</p></div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">E</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Libraries load from the internet</b>A library lives at a web address (a "CDN"). The page needs a connection to fetch it. Open offline, and library-powered bits (like the Lottie above) won't appear, though your hand-built CSS/SVG still works.</div>
+    <div class="callout watch"><b>The sandbox is pickier than a hosted page</b>Inside the Claude artifact preview, a set of common libraries is allowed but arbitrary ones may be blocked. Once you export and host the page, any library works normally. (This is the one area where hand-built CSS/SVG/Canvas has the edge: it always runs.)</div>
+    <div class="callout tip"><b>Don't over-import</b>Each library adds weight. Pull in only what a page actually uses.</div>
+  </section>
+
+  <div class="pager">
+    <a href="interactions.html"><div class="dir">← Previous</div><div class="ttl">Interaction &amp; Reveal</div></a>
+    <a class="next" href="index.html"><div class="dir">Finish →</div><div class="ttl">Back to contents</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 10 of 10 · You reached the end 🎉</footer>
+<script src="guide.js"></script>
+</body>
+</html>

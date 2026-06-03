@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Organic Shapes · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .blob{width:130px;height:130px;display:flex;align-items:center;justify-content:center;color:#1a1020;font-weight:600;font-size:12px;box-shadow:0 16px 44px rgba(0,0,0,.25)}
+  .b1{background:linear-gradient(135deg,var(--teal),var(--violet));border-radius:42% 58% 63% 37%/41% 44% 56% 59%}
+  .b2{background:linear-gradient(135deg,var(--gold),var(--rose));border-radius:63% 37% 54% 46%/55% 48% 52% 45%}
+  .b3{background:linear-gradient(135deg,var(--rose),var(--violet));border-radius:38% 62% 47% 53%/68% 42% 58% 32%}
+  .morph{background:linear-gradient(135deg,var(--teal),var(--sky));animation:bmorph 8s ease-in-out infinite}
+  @keyframes bmorph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}33%{border-radius:64% 36% 37% 63%/58% 63% 37% 42%}66%{border-radius:38% 62% 54% 46%/49% 38% 62% 51%}}
+  .avatar{width:120px;height:120px;background:conic-gradient(from 45deg,var(--gold),var(--rose),var(--violet),var(--teal),var(--gold));border-radius:60% 40% 47% 53%/45% 52% 48% 55%;display:flex;align-items:center;justify-content:center;font-size:38px;animation:bmorph 10s ease-in-out infinite}
+  .behind{position:relative;padding:30px 26px;max-width:360px}
+  .behind .accent{position:absolute;width:150px;height:150px;background:linear-gradient(135deg,var(--violet),var(--rose));border-radius:42% 58% 63% 37%/41% 44% 56% 59%;filter:blur(8px);opacity:.55;top:-20px;left:-20px;z-index:0;animation:bmorph 9s ease-in-out infinite}
+  .behind .txt{position:relative;z-index:1}
+  .behind h4{font-family:'Fraunces';font-size:20px;margin-bottom:6px}
+  .behind p{font-size:14px;color:var(--cream)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 02</div>
+    <h1 class="grad">Organic Shapes</h1>
+    <p class="lede">Perfect circles and squares read as "made by a computer." Lopsided, softly-moving blobs read as "made by a person." It's the same <b>border-radius</b> you already know, just pushed past the obvious.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · border-radius</span><span class="tag css">CSS · @keyframes</span></div>
+  </header>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Variations</h2></div>
+    <p class="sec-sub">Each corner can have its own curve, which is how you get hand-drawn-feeling shapes. The fourth one slowly morphs between forms.</p>
+    <div class="card">
+      <div class="grid4">
+        <div><div class="stage"><div class="blob b1">blob</div></div><div class="label">soft, off-balance</div></div>
+        <div><div class="stage"><div class="blob b2">pebble</div></div><div class="label">different curves</div></div>
+        <div><div class="stage"><div class="blob b3">leaf</div></div><div class="label">another variant</div></div>
+        <div><div class="stage"><div class="blob morph">living</div></div><div class="label">slowly morphing</div></div>
+      </div>
+      <p class="caption"><b>Same property, endless results.</b> Nudge the eight numbers and you get a whole family of organic shapes, all from one line of CSS.</p>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A2</span><h2>Put it to work</h2></div>
+    <div class="card">
+      <div class="grid2">
+        <div><div class="stage"><div class="avatar">🙂</div></div><div class="label">avatar / profile crop</div></div>
+        <div><div class="stage"><div class="behind"><div class="accent"></div><div class="txt"><h4>Soft accent behind text</h4><p>A blurred, morphing blob behind a heading adds warmth without a single image file.</p></div></div></div><div class="label">background accent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <ul class="uses">
+      <li><b>Avatars.</b> A gently morphing crop feels alive next to square headshots.</li>
+      <li><b>Background accents.</b> Blurred blobs behind headings or hero sections add depth.</li>
+      <li><b>Feature icons.</b> Sit an icon on a soft blob instead of a hard circle.</li>
+      <li><b>Section transitions.</b> Big faint blobs that drift make long pages feel designed.</li>
+    </ul>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <p class="sec-sub">The secret is the slash. <b>border-radius</b> can take eight values: four for the horizontal curves, four for the vertical, split by a <code>/</code>. Uneven numbers = organic shape.</p>
+    <h3 style="font-size:18px;margin:14px 0 6px">1 · A single blob</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.blob {
+  width: 130px; height: 130px;
+  background: linear-gradient(135deg, #4bc2af, #9b6dff);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+}                  /* ↑ horizontal curves  ↑ vertical curves */</code></pre>
+    </div>
+    <h3 style="font-size:18px;margin:20px 0 6px">2 · Make it breathe</h3>
+    <div class="code"><div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>@keyframes morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  50%      { border-radius: 64% 36% 37% 63% / 58% 63% 37% 42%; }
+}
+.blob { animation: morph 8s ease-in-out infinite; }</code></pre>
+    </div>
+    <div class="callout tip"><b>Shortcut</b>Search "blob generator" (e.g. blobmaker / fancy-border-radius) to drag a shape and copy the exact values.</div>
+  </section>
+
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Subtlety wins</b>One or two soft blobs feel premium. A dozen feels like a lava lamp. Keep them mostly in the background.</div>
+    <div class="callout tip"><b>Need it razor-sharp at huge sizes?</b>For a giant hero blob, an <b>SVG</b> blob (see the SVG page) scales perfectly. For everything else, this CSS approach is simpler and works in a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="shapes.html"><div class="dir">← Previous</div><div class="ttl">Escaping the Box</div></a>
+    <a class="next" href="glass-depth.html"><div class="dir">Next →</div><div class="ttl">Glass &amp; Depth</div></a>
+  </div>
+</div>
+<footer>The Visual Guide · Technique 02 of 10</footer>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escaping the Box · The Visual Guide</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+  .shape{width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1a1020;text-align:center;transition:transform .4s}
+  .shape:hover{transform:scale(1.09) rotate(-3deg)}
+  .g-gold{background:linear-gradient(135deg,var(--gold),var(--rose))}
+  .g-cool{background:linear-gradient(135deg,var(--teal),var(--sky))}
+  .g-violet{background:linear-gradient(135deg,var(--violet),var(--rose))}
+  .g-sun{background:linear-gradient(135deg,#ff9a3c,var(--gold))}
+  .hexagon{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .chevron{clip-path:polygon(75% 0,100% 50%,75% 100%,0 100%,25% 50%,0 0)}
+  .blobsh{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}
+  .bubble{border-radius:18px 18px 18px 4px}
+  .ticket{clip-path:polygon(0 0,100% 0,100% 38%,96% 50%,100% 62%,100% 100%,0 100%,0 62%,4% 50%,0 38%)}
+  .parallelo{clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+  /* angled divider band */
+  .band{width:100%;height:120px;border-radius:12px;background:linear-gradient(120deg,var(--violet),var(--rose));clip-path:polygon(0 0,100% 0,100% 78%,0 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-size:20px}
+  .speech{position:relative;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#1a1020;padding:18px 22px;border-radius:16px;max-width:300px;font-size:14px;font-weight:500}
+  .speech::after{content:'';position:absolute;left:30px;bottom:-14px;border-width:14px 14px 0;border-style:solid;border-color:var(--gold-soft) transparent transparent}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="dot"></span>The Visual Guide</a>
+  <div class="nav-links"><a href="index.html">Home</a><a href="index.html#contents">All Techniques</a></div>
+</div></nav>
+
+<div class="wrap narrow">
+  <header class="phead">
+    <div class="eyebrow">Technique 01</div>
+    <h1 class="grad">Escaping the Box</h1>
+    <p class="lede">HTML lays everything out as rectangles, which is exactly why untouched pages look boxy. One CSS property, <b>clip-path</b>, trims that rectangle into any outline you can describe. Here's the full toolkit.</p>
+    <div class="tags" style="margin-top:18px"><span class="tag css">CSS · clip-path</span><span class="tag css">CSS · border-radius</span></div>
+  </header>
+
+  <!-- VARIATIONS -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">A</span><h2>Variations</h2></div>
+    <p class="sec-sub">The same trick, many outcomes. Hover any shape. Colors are just swapped gradient classes, so any shape works in any palette.</p>
+    <div class="card">
+      <div class="grid4">
+        <div><div class="stage" style="min-height:120px"><div class="shape hexagon g-gold">Hexagon</div></div><div class="label">hexagon</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape diamond g-cool">Diamond</div></div><div class="label">diamond</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape star g-sun">Star</div></div><div class="label">star</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape chevron g-violet">Chevron</div></div><div class="label">chevron / arrow</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape blobsh g-cool">Blob</div></div><div class="label">soft blob</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape bubble g-gold">Bubble</div></div><div class="label">chat bubble</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape ticket g-violet">Ticket</div></div><div class="label">ticket / coupon</div></div>
+        <div><div class="stage" style="min-height:120px"><div class="shape parallelo g-sun">Slant</div></div><div class="label">parallelogram</div></div>
+      </div>
+      <p class="caption"><b>The pattern:</b> the rounded ones use <b>border-radius</b>; the angular ones use <b>clip-path</b>. Both keep the element fully functional (clickable, text inside, responsive). You only changed its silhouette.</p>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">B</span><h2>Where to use it</h2></div>
+    <p class="sec-sub">Shapes earn their keep when they replace a default rectangle that was quietly making things feel generic.</p>
+    <ul class="uses">
+      <li><b>Angled section dividers.</b> Slice the bottom of a colored band so sections flow instead of stacking.</li>
+      <li><b>Badges &amp; icons.</b> Hexagon or star "certified / new" marks instead of plain pills.</li>
+      <li><b>Avatars &amp; image frames.</b> Blob or diamond crops feel crafted, not corporate.</li>
+      <li><b>Chat / callout bubbles.</b> A little tail turns a box into a voice.</li>
+      <li><b>Tickets &amp; coupons.</b> Notched edges read instantly as "a pass / a reward."</li>
+      <li><b>Pointers &amp; chevrons.</b> Arrows that guide the eye to the next step.</li>
+    </ul>
+  </section>
+
+  <!-- HOW TO INVOKE -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">C</span><h2>How to invoke it</h2></div>
+    <p class="sec-sub">In plain terms: <b>clip-path: polygon()</b> takes a list of points written as <i>x y</i> percentages, and keeps only the area inside those points. The browser throws away everything outside.</p>
+
+    <h3 style="font-size:18px;margin:18px 0 6px">1 · A hexagon</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.hexagon {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #e8b94a, #d2588a);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}</code></pre>
+    </div>
+    <p class="caption">Each pair is a corner: <code>50% 0</code> is top-center, <code>100% 25%</code> is right-upper, and so on around the shape.</p>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">2 · An angled section divider</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">HTML + CSS</span><button class="copy">Copy</button></div>
+<pre><code>&lt;div class="band"&gt;A section that flows into the next&lt;/div&gt;
+
+.band {
+  background: linear-gradient(120deg, #9b6dff, #d2588a);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}</code></pre>
+    </div>
+    <div class="stage"><div class="band">A section that flows into the next</div></div>
+    <p class="caption">The bottom-right point sits at <code>78%</code> while bottom-left is at <code>100%</code>, so the lower edge tilts. Live result above.</p>
+
+    <h3 style="font-size:18px;margin:22px 0 6px">3 · A speech bubble (shape + a tail)</h3>
+    <div class="code">
+      <div class="code-head"><span class="lang">CSS</span><button class="copy">Copy</button></div>
+<pre><code>.speech { border-radius: 16px; padding: 18px 22px; }
+.speech::after {            /* the little tail */
+  content: '';
+  position: absolute;
+  left: 30px; bottom: -14px;
+  border: 14px solid transparent;
+  border-top-color: #f5d27a;  /* matches the bubble */
+}</code></pre>
+    </div>
+    <div class="stage"><div class="speech">A rounded box plus a triangle tail reads as a voice, not a container.</div></div>
+
+    <div class="callout tip"><b>Shortcut</b>Don't hand-calculate polygons. Use a free visual generator (search "Clippy clip-path generator"), drag the points, and copy the line it gives you.</div>
+  </section>
+
+  <!-- WATCH OUT -->
+  <section class="block reveal">
+    <div class="sec-head"><span class="num">D</span><h2>Watch out for</h2></div>
+    <div class="callout watch"><b>Clipping hides shadows</b>clip-path also trims any drop-shadow on the same element. If you want a shadow under a clipped shape, put the shadow on a wrapping parent instead, or use a <code>filter: drop-shadow()</code>.</div>
+    <div class="callout watch"><b>Keep text inside the safe zone</b>An aggressive slant can crop your text corners. Add padding so content stays clear of the cut edges.</div>
+    <div class="callout tip"><b>Support</b>clip-path and border-radius work in every modern browser, and all of this runs fine inside a Claude artifact.</div>
+  </section>
+
+  <div class="pager">
+    <a href="index.html"><div class="dir">← Back</div><div class="ttl">All techniques</div></a>
+    <a class="next" href="blobs.html"><div class="dir">Next →</div><div class="ttl">Organic Shapes</div></a>
+  </div>
+</div>
+
+<footer>The Visual Guide · Technique 01 of 10</footer>
+<script src="guide.js"></script>
+</body>
+</html>
